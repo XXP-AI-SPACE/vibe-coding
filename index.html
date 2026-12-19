@@ -213,6 +213,81 @@ a.tile:hover .photo>*{transform:scale(1.025)}
 .prose td,.prose th{border:1px solid var(--line)}
 @media(max-width:760px){.rail{gap:5px}.player .rail{padding:4px 8px;font-size:14px}.populated .has-image{flex:auto}}
 
+#profile>.columns{--cols:2}
+@media(width > 760px) and (aspect-ratio > 4/5){
+ #profile>.columns{grid-template-columns:repeat(2,round(down,calc((100% - var(--gap))/2),1px));justify-content:space-between}
+}
+.cv-card{width:100%;align-items:stretch;text-align:left;color:var(--ink);padding:var(--card-pad);padding-bottom:0}
+.cv-card:hover{color:var(--ink)}
+.cv-heading,.cv-meta,.project-title,.cv-bar,.entry,.prizes li{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cv-heading{font-size:clamp(20px,1.65vw,38px);font-weight:600;letter-spacing:-.02em;padding-bottom:1em;border-bottom:1px solid var(--line)}
+.cv-heading svg{color:var(--teal);width:1.05em;transition:transform .25s}
+.cv-card:is(:hover,:focus-visible) .cv-heading{color:var(--teal)}
+.cv-card:is(:hover,:focus-visible) .cv-heading svg{transform:translate(2px,-2px)}
+.cv-list{display:grid;flex:1;grid-auto-rows:1fr}
+.entry{padding:clamp(18px,2.3vh,40px) 0;line-height:1.5}
+.entry+.entry{border-top:1px solid var(--line)}
+.cv-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-size:clamp(14px,1.05vw,25px)}
+.cv-copy time,.cv-meta time{color:var(--teal);font-size:.91em;letter-spacing:.022em;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv-copy strong{margin:.35em 0 .2em;font-size:clamp(19px,1.55vw,36px);letter-spacing:-.02em;font-weight:600}
+.qual{font-weight:400;color:var(--sub);font-size:.72em;white-space:nowrap;letter-spacing:0}
+.role,.degree{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;color:var(--sub)}
+.gpa{font-size:.87em;line-height:1.15;border-left:1px solid var(--line);padding-left:.75em;font-variant-numeric:tabular-nums}
+#resume,#photoView{--gutter:clamp(24px,5vw,68px);width:min(960px,92vw);max-height:90dvh;background:var(--panel);overflow:auto;scrollbar-color:var(--line) transparent;scrollbar-width:thin;overflow-wrap:anywhere}
+#resume::backdrop,#photoView::backdrop{background:rgba(4,9,16,.55);backdrop-filter:blur(7px)}
+.cv-bar{position:sticky;top:0;z-index:2;padding:12px calc(var(--gutter) - 6px) 12px var(--gutter);background:var(--panel);border-bottom:1px solid var(--line)}
+#cvTitle,#photoTitle{font-size:18px;font-weight:600;outline:none;margin-right:auto;letter-spacing:0}
+.cv-bar [data-dismiss],.enlarge{display:grid;place-items:center;border-radius:50%;height:36px;width:36px;flex:none;background:var(--tone);font-size:16px}
+#cvProgress{height:2px;background:var(--teal);transform-origin:left;transform:scaleX(0);position:absolute;inset:auto 0 -1px}
+#cvBody{padding:0 var(--gutter);font-size:16px;line-height:1.85}
+.record{padding:38px 0 46px}
+.record+.record,.ending{border-top:1px solid var(--line)}
+.cv-meta{flex-wrap:wrap;gap:6px 20px}
+.cv-meta h3{font-size:clamp(24px,2.25vw,32px);font-weight:650;line-height:1.4}
+.degree{font-size:18px;margin-top:6px}
+.record h4{margin:30px 0 8px;font-size:18px;font-weight:600;color:var(--teal)}
+.record p,.brief dd,.prizes li{color:color-mix(in srgb,var(--ink) 84%,var(--sub))}
+.record p+p{margin-top:12px}
+.record strong{color:var(--ink);font-weight:650}
+.prizes{margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%;list-style:none;font-size:15px}
+.prizes li{padding:6px 0;gap:6px}
+.times{color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.95em}
+.project-title{flex-wrap:wrap;gap:4px 16px}
+.project-title h5{font-size:20px;line-height:1.55;margin:0;font-weight:600}
+.project-title span,figcaption,#magnify{color:var(--sub);font-size:14px}
+.brief{margin:16px 0 24px}
+.brief>div{display:flex;gap:24px;margin-top:10px}
+.brief dt{flex:none;font-weight:600}
+.brief dd,.record figure{margin:0}
+.zoom-photo{display:block;position:relative;width:100%;cursor:zoom-in}
+.zoom-photo img{width:100%;height:auto;display:block;border-radius:12px}
+.enlarge{position:absolute;right:14px;bottom:14px;background:#080d15aa;color:white}
+.enlarge svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none}
+.record figcaption{margin-top:8px;text-align:center}
+.ending{padding:38px 0 46px;text-align:center;color:var(--ink);font-weight:600;font-size:21px}
+#photoView{width:96vw;height:94dvh;max-height:94dvh;overflow:hidden;--gutter:24px}
+#photoView[open]{display:flex;flex-direction:column}
+#canvasArea{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--bg)}
+#canvasArea img{width:100%;height:100%;display:block;object-fit:contain;cursor:zoom-in}
+#canvasArea.zoomed img{width:200%;height:auto;cursor:zoom-out}
+#magnify{padding:6px;color:var(--teal);flex:none}
+@media(max-width:1100px){.cv-copy .role{gap:6px}.gpa{padding-left:.5em}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+.cv-heading{padding-bottom:14px}.entry{padding:22px 0}.cv-card{padding:20px 20px 0}
+.cv-copy{font-size:14px}.cv-copy strong{font-size:18px}
+#resume,#photoView{width:96vw;max-height:94dvh;--gutter:20px}
+#cvBody{font-size:15px;line-height:1.8}.cv-bar{padding-block:9px}
+#cvTitle,#photoTitle{font-size:16px}
+.record{padding:26px 0 32px}.cv-meta{align-items:flex-start;flex-direction:column-reverse}
+.cv-meta h3{font-size:22px}.degree{font-size:16px;margin-top:3px}
+.record h4{font-size:16px;margin:22px 0 6px}.prizes{grid-template-columns:1fr}.prizes li{padding:4px 0;font-size:14px}
+.project-title h5{font-size:18px}.brief>div{display:block;margin-top:14px}
+.zoom-photo img{border-radius:8px}.enlarge{right:8px;bottom:8px;width:30px;height:30px}
+#canvasArea.zoomed img{width:320%}
+}
+@media(max-width:420px){.cv-card{padding:18px 16px 0}.entry{gap:6px}.cv-copy strong{font-size:17px}.cv-copy .role{font-size:13px}}
+
+#cvBody img{max-width:100%} #cvBody a{color:var(--teal);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -249,9 +324,8 @@ a.tile:hover .photo>*{transform:scale(1.025)}
 
 <section class="chapter" id="profile" aria-label="个人简介">
 <div class="columns">
-<article class="panel sheet"><h3>教育背景</h3><div class="graphic"></div><div class="empty"><h4>院校与专业</h4><p>学校名称、专业、学历</p><p>在读时间与学习方向</p></div></article>
-<article class="panel sheet"><h3>项目与实习</h3><div class="projectLinks"></div><div class="empty"><h4>实习经历</h4><p>实习单位、岗位与时间</p></div></article>
-<article class="panel sheet"><h3>工作经历</h3><div class="graphic"></div><div class="empty"><h4>职业履历</h4><p>任职单位、岗位与起止时间</p><p>职责与代表成果</p></div></article>
+<button type="button" class="panel sheet cv-card" data-cv="0" aria-haspopup="dialog" aria-label="查看教育背景详情" disabled><span class="cv-heading">教育背景<svg class="ico" aria-hidden="true"><use href="#ne"/></svg></span><span class="cv-list"><span class="entry">正在加载…</span></span></button>
+<button type="button" class="panel sheet cv-card" data-cv="1" aria-haspopup="dialog" aria-label="查看工作经历详情" disabled><span class="cv-heading">工作经历<svg class="ico" aria-hidden="true"><use href="#ne"/></svg></span><span class="cv-list"><span class="entry">正在加载…</span></span></button>
 </div>
 </section>
 <section class="chapter" id="work" aria-label="工作成果">
@@ -271,6 +345,8 @@ a.tile:hover .photo>*{transform:scale(1.025)}
 </section>
 </main>
 <dialog aria-labelledby="dlgTitle"><div class="rail"><button id="prev" hidden>← 返回</button><span id="playerName"></span><a id="expand" hidden target="_blank" rel="noopener" aria-label="在新标签页打开作品" title="在新标签页打开作品"><svg class="ico"><use href="#ne"/></svg></a><button aria-label="关闭" id="close"><svg class="ico"><use href="#x"/></svg></button></div><div id="detail"></div></dialog>
+<dialog id="resume" aria-labelledby="cvTitle"><div class="cv-bar"><h2 tabindex="-1" id="cvTitle"></h2><button data-dismiss aria-label="关闭详情"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button><div id="cvProgress"></div></div><div id="cvBody"></div></dialog><dialog id="photoView" aria-labelledby="photoTitle"><div class="cv-bar"><span id="photoTitle"></span><button id="magnify">放大</button><button data-dismiss aria-label="关闭大图"><svg class="ico" aria-hidden="true"><use href="#x"/></svg></button></div><div id="canvasArea"><img alt=""></div></dialog>
+<template id="cv0"></template><template id="cv1"></template>
 <script src="content/lib/markdown-it.min.js" defer></script>
 <script>
 const $=s=>document.querySelector(s)
@@ -292,7 +368,7 @@ let initial='dark'
 try{initial=localStorage.getItem('xxp-minimal-mode')||initial}catch{}
 mode(initial)
 $$('[data-mode]').forEach(b=>b.onclick=()=>{mode(b.dataset.mode);try{localStorage.setItem('xxp-minimal-mode',b.dataset.mode)}catch{}})
-const captions=['教育背景、实习与工作经历','企业 AI 应用与智能制造','个人工具与创意实验','职业思考与生活兴趣']
+const captions=['教育背景与工作经历','企业 AI 应用与智能制造','个人工具与创意实验','职业思考与生活兴趣']
 $('.entrances').innerHTML=chapters.map(([id,name],i)=>'<a href="#'+id+'"><div class="edge"><span>0'+(i+1)+'</span>'+icon('ne')+'</div><strong>'+name+'</strong><small>'+captions[i]+'</small></a>').join('')
 function makeLines(){
  let lines=''
@@ -311,7 +387,7 @@ makeLines()
 $$('.chapter').forEach((el,i)=>{
  el.insertAdjacentHTML('afterbegin','<div class="heading"><h2><small>'+no(i)+'</small>'+el.getAttribute('aria-label')+'</h2></div>')
 })
-$$('.graphic').forEach((el,i)=>el.innerHTML=art(['edu','brief','nodes','screen','factory'][i]))
+$$('.graphic').forEach((el,i)=>el.innerHTML=art(['nodes','screen','factory'][i]))
 function art(id){
  const n=['edu','brief','factory','nodes','screen'].indexOf(id)
  let d=''
@@ -455,7 +531,7 @@ function projectLink(index,compact=false,cls='tile'){
  ;(compact?a:caption).append(arrow())
  return a
 }
-$('.projectLinks').replaceChildren(...apps.map((_,i)=>projectLink(i,true,'item')))
+
 $('.life').replaceChildren(projectLink(0),projectLink(2))
 $('#projects .columns').replaceChildren(...apps.map((_,i)=>projectLink(i,false,'panel tile')), ...[5,6].map(n=>{
  const item=el('div',null,'panel waiting')
@@ -584,6 +660,133 @@ function parseDocs(md,text,url,fallback,split){
  }
  return docs
 }
+
+function renderProfile(card,docs){
+ const list=card.querySelector('.cv-list'), detail=document.querySelector('#cv'+card.dataset.cv).content
+ const parts=s=>s.split(/\s*[｜|]\s*/)
+ const org=(tag,s)=>{
+   const [name,suffix]=s.split(/(?=（)/,2)
+   const node=el(tag,name)
+   if(suffix)node.append(el('span',suffix,'qual'))
+   return node
+ }
+ const rows=document.createDocumentFragment(),pages=document.createDocumentFragment()
+ for(const doc of docs){
+   const first=doc.body.firstElementChild
+   const [date,role,gpa]=parts(first?.textContent.trim()||'')
+   if(!role)continue
+   first.remove()
+   const row=el('span',null,'entry'),copy=el('span',null,'cv-copy'),job=el('span',role,'role')
+   const article=el('article',null,'record'),meta=el('div',null,'cv-meta'),degree=el('div',role,'degree')
+   if(gpa)for(const node of [degree,job])node.append(el('span',gpa,'gpa'))
+   copy.append(el('time',date),org('strong',doc.title),job)
+   row.append(copy);rows.append(row)
+   meta.append(org('h3',doc.title),el('time',date))
+   article.append(meta,degree);pages.append(article)
+   let key=''
+   for(const part of [...doc.body.children]){
+     if(part.tagName==='H2'){
+       key=part.textContent
+       article.append(el('h4',key))
+     }else if(part.tagName==='H3'){
+       const [title,owner]=parts(part.textContent)
+       const label=el('div',null,'project-title')
+       label.append(el('h5',title))
+       if(owner)label.append(el('span',owner))
+       article.append(label)
+     }else if(part.tagName==='UL'&&key==='获得荣誉'){
+       part.className='prizes'
+       for(const li of part.children){
+         const match=li.textContent.match(/^(.*?)\s*×\s*(\d+)$/)
+         if(match)li.replaceChildren(match[1],el('span','× '+match[2],'times'))
+       }
+       article.append(part)
+     }else if(part.tagName==='UL'&&key==='核心项目'){
+       const dl=el('dl',null,'brief')
+       for(const li of part.children){
+         const box=el('div'),dd=el('dd')
+         const text=li.firstChild,idx=text?.nodeType===3?text.data.indexOf('：'):-1
+         if(idx>0){
+           box.append(el('dt',text.data.slice(0,idx)))
+           text.deleteData(0,idx+1)
+         }
+         dd.append(...li.childNodes);box.append(dd);dl.append(box)
+       }
+       article.append(dl)
+     }else if(part.tagName==='BLOCKQUOTE'){
+       pages.append(el('p',part.textContent.trim(),'ending'))
+     }else if(part.tagName==='P'&&part.querySelector('img')&&!part.textContent.trim()){
+       for(const img of part.querySelectorAll('img')){
+         const fig=el('figure'),btn=el('button',null,'zoom-photo'),icon=el('span',null,'enlarge')
+         const name=img.alt||'项目效果图'
+         btn.setAttribute('aria-label','放大'+name)
+         icon.setAttribute('aria-hidden','true')
+         icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6m0 4v6h-6M9 20H3v-6"/></svg>'
+         btn.append(img,icon);fig.append(btn,el('figcaption',name.replace(/效果图$/,' · 设计效果图')))
+         article.append(fig)
+       }
+     }else article.append(part)
+   }
+ }
+ if(rows.childElementCount){
+   list.replaceChildren(rows);detail.replaceChildren(pages);card.disabled=false
+ }
+}
+;(()=>{
+ const resume=$('#resume'),viewer=$('#photoView'),area=$('#canvasArea'),photo=area.querySelector('img')
+ const body=$('#cvBody'),title=$('#cvTitle'),magnify=$('#magnify')
+ for(const dlg of [resume,viewer]){
+   dlg.querySelector('[data-dismiss]').onclick=()=>dlg.close()
+   dlg.addEventListener('click',e=>{
+     if(e.target!==dlg)return
+     const r=dlg.getBoundingClientRect()
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()
+   })
+ }
+ function progress(){
+   const ratio=resume.scrollTop/Math.max(1,resume.scrollHeight-resume.clientHeight)
+   $('#cvProgress').style.transform='scaleX('+Math.min(1,Math.max(0,ratio))+')'
+ }
+ resume.addEventListener('scroll',progress,{passive:true})
+ window.addEventListener('resize',()=>{if(resume.open)progress()})
+ for(const card of $$('.cv-card')){
+   card.onclick=()=>{
+     title.textContent=card.querySelector('.cv-heading').textContent.trim()
+     body.replaceChildren($('#cv'+card.dataset.cv).content.cloneNode(true))
+     body.querySelectorAll('img').forEach(img=>{img.loading='eager';img.onload=progress})
+     resume.showModal()
+     title.focus({preventScroll:true})
+     resume.scrollTop=0
+     progress()
+   }
+ }
+ function zoom(on,x=.5,y=.5){
+   area.classList.toggle('zoomed',on)
+   magnify.textContent=on?'适应窗口':'放大'
+   magnify.setAttribute('aria-pressed',String(on))
+   area.scrollLeft=on?photo.clientWidth*x-area.clientWidth/2:0
+   area.scrollTop=on?photo.clientHeight*y-area.clientHeight/2:0
+ }
+ let saved=0
+ body.addEventListener('click',e=>{
+   const button=e.target.closest('.zoom-photo')
+   if(!button)return
+   const img=button.querySelector('img')
+   saved=resume.scrollTop
+   photo.src=img.src
+   photo.alt=$('#photoTitle').textContent=img.alt
+   viewer.showModal()
+   zoom(false)
+ })
+ magnify.onclick=()=>zoom(!area.classList.contains('zoomed'))
+ photo.onclick=e=>{
+   const r=photo.getBoundingClientRect()
+   const scale=Math.min(r.width/photo.naturalWidth,r.height/photo.naturalHeight)
+   zoom(!area.classList.contains('zoomed'),.5+(e.clientX-r.left-r.width/2)/(scale*photo.naturalWidth),.5+(e.clientY-r.top-r.height/2)/(scale*photo.naturalHeight))
+ }
+ viewer.addEventListener('close',()=>{if(resume.open)resume.scrollTop=saved})
+})()
+
 async function bindContent(){
  const md=window.markdownit({html:false,breaks:true,linkify:false,maxNesting:24})
  const get=async (path,render,split=false)=>{
@@ -595,8 +798,14 @@ async function bindContent(){
      if(docs.length)render(split?docs:docs[0])
    }catch(error){console.warn(path,error)}
  }
- const panels=[...$$('#profile .sheet'),...$$('#work .sheet'),$('#more .sheet:last-child')]
- const tasks=panels.map((s,i)=>get((i<3?'01-个人简介/':i<6?'02-工作成果/':'04-MORE/')+s.querySelector('h3').textContent.replaceAll(' ',''),doc=>updateSheet(s,doc)))
+ const panels=[...$$('#work .sheet'),$('#more .sheet:last-child')]
+ const tasks=panels.map((s,i)=>get((i<3?'02-工作成果/':'04-MORE/')+s.querySelector('h3').textContent.replaceAll(' ',''),doc=>updateSheet(s,doc)))
+ for(const card of $$('.cv-card')){
+   const label=card.querySelector('.cv-heading').textContent.trim()
+   tasks.push(get('01-个人简介/'+label,docs=>renderProfile(card,docs),true).then(()=>{
+     if(card.disabled)card.querySelector('.entry').textContent='资料暂时无法加载，请刷新重试'
+   }))
+ }
  tasks.push(get('个人简介',updateIntro),get('04-MORE/职业思考',updateNotes,true))
  apps.forEach((app,i)=>tasks.push(get('03-个人项目/'+app.file,d=>updateProject(i,d))))
  for(const i of [4,5])tasks.push(get('03-个人项目/项目0'+(i+1),d=>extraProject(i,d)))
